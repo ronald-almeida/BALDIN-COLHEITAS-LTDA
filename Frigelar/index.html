@@ -1,0 +1,692 @@
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frigelar | Líder em Refrigeração, Climatização e Eletrodomésticos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0055A5;
+      --primary-dark: #003870;
+      --accent: #00A8E8;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #00264D 0%, #0055A5 60%, #0088CC 100%);
+      color: #fff;
+      padding: 100px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.1rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-white:hover {
+      background: #F1F5F9;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #38BDF8;
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: var(--surface);
+      padding: 40px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .about-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #E0F2FE;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact & Corporate Data */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+    }
+
+    .info-item span {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 1.02rem;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: var(--bg);
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      background: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 64px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand h4 {
+      color: #fff;
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-col h5 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #94A3B8;
+      font-size: 0.92rem;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-legal {
+      padding-top: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #94A3B8;
+      line-height: 1.8;
+    }
+
+    .footer-legal strong {
+      color: #F8FAFC;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .cards-grid, .contact-wrapper, .footer-top {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-icon">F</div>
+        <span>FRIGELAR</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#solucoes">Segmentos</a></li>
+        <li><a href="#dados">Dados Cadastrais</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a href="#contato" class="btn-primary">Fale Conosco</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Desde 1969 • Tradição e Tecnologia</span>
+        <h1>Referência Nacional em Refrigeração, Climatização e Peças</h1>
+        <p>
+          A Frigelar Comércio e Indústria Ltda atua há mais de cinco décadas fornecendo soluções completas em refrigeração comercial e industrial, ar-condicionado, eletrodomésticos, peças e insumos para todo o Brasil.
+        </p>
+        <div class="hero-actions">
+          <a href="#solucoes" class="btn-white">Conheça Nossas Soluções</a>
+          <a href="#dados" class="btn-outline">Informações Institucionais</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="stat-grid">
+          <div class="stat-item">
+            <h3>+55 Anos</h3>
+            <p>De história e liderança no mercado brasileiro</p>
+          </div>
+          <div class="stat-item">
+            <h3>+75 Filiais</h3>
+            <p>Presença estratégica em todo o território nacional</p>
+          </div>
+          <div class="stat-item">
+            <h3>1969</h3>
+            <p>Ano de fundação da matriz em Porto Alegre/RS</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Compromisso com qualidade técnica e logística</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre a Empresa -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Institucional</span>
+        <h2>Excelência em Comércio, Indústria e Distribuição</h2>
+        <p>Infraestrutura robusta para atender instaladores, empresas, indústrias e consumidores finais com agilidade.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-box">
+          <h3>Nossa História e Atuação</h3>
+          <p>
+            Fundada em 01 de julho de 1969 em Porto Alegre (RS), a <strong>Frigelar Comércio e Indústria Ltda</strong> consolidou-se como um dos maiores grupos do setor de refrigeração e climatização do país.
+          </p>
+          <p>
+            Com matriz sediada no bairro São João, em Porto Alegre, e dezenas de centros de distribuição e lojas distribuídas pelo Brasil, unimos portfólio completo, marcas próprias e atendimento especializado.
+          </p>
+        </div>
+
+        <div class="feature-list">
+          <div class="feature-card">
+            <div class="feature-icon">01</div>
+            <div>
+              <h4>Portfólio Completo</h4>
+              <p style="color: var(--text-muted); font-size: 0.94rem;">Equipamentos de ar-condicionado, câmaras frias, compressores, gases refrigerantes, ferramentas e peças originais.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">02</div>
+            <div>
+              <h4>Capilaridade Logística</h4>
+              <p style="color: var(--text-muted); font-size: 0.94rem;">Rede integrada de filiais e centros de distribuição garantindo entregas rápidas em todas as regiões.</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">03</div>
+            <div>
+              <h4>Suporte ao Profissional</h4>
+              <p style="color: var(--text-muted); font-size: 0.94rem;">Parceria contínua com técnicos refrigeristas, engenheiros e empresas de manutenção.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Segmentos -->
+  <section id="solucoes" style="background: #F1F5F9;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Áreas de Atuação</span>
+        <h2>Soluções para Cada Necessidade</h2>
+        <p>Atendimento especializado para projetos residenciais, comerciais e industriais.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Climatização</h3>
+          <p>Sistemas Split, Multi Split, VRF, cortinas de ar e soluções completas para conforto térmico residencial e corporativo.</p>
+        </div>
+        <div class="card">
+          <h3>Refrigeração Comercial</h3>
+          <p>Unidades condensadoras, evaporadores, câmaras frigoríficas, isolamentos térmicos e componentes para cadeia do frio.</p>
+        </div>
+        <div class="card">
+          <h3>Peças, Ferramentas e Insumos</h3>
+          <p>Ampla linha de peças de reposição para eletrodomésticos, tubos de cobre, gases industriais e ferramentas técnicas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dados Cadastrais e Contato -->
+  <section id="dados">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Transparência e Atendimento</span>
+        <h2>Informações Corporativas e Contato</h2>
+        <p>Confira os dados oficiais da matriz ou envie sua mensagem para nossa equipe.</p>
+      </div>
+
+      <div class="contact-wrapper" id="contato">
+        <div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Dados Oficiais da Empresa</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Registro ativo junto à Receita Federal do Brasil.</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Razão Social</strong>
+              <span>FRIGELAR COMERCIO E INDUSTRIA LTDA</span>
+            </div>
+            <div class="info-item">
+              <strong>Nome Fantasia</strong>
+              <span>AA FRIGELAR SA / FRIGELAR</span>
+            </div>
+            <div class="info-item">
+              <strong>CNPJ</strong>
+              <span>92.660.406/0001-19</span>
+            </div>
+            <div class="info-item">
+              <strong>Endereço da Matriz</strong>
+              <span>Avenida Pernambuco, 2285 — Bairro São João, Porto Alegre/RS — CEP 90240-005</span>
+            </div>
+            <div class="info-item">
+              <strong>Telefone</strong>
+              <span>(51) 3058-8869</span>
+            </div>
+            <div class="info-item">
+              <strong>E-mail Corporativo</strong>
+              <span>fiscal@frigelar.com.br</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Envie uma Mensagem</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">Preencha os campos abaixo para solicitar atendimento institucional.</p>
+          <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Nossa equipe entrará em contato.'); this.reset();">
+            <input type="text" placeholder="Seu nome completo" required />
+            <input type="email" placeholder="Seu e-mail corporativo" required />
+            <input type="tel" placeholder="Telefone / WhatsApp" required />
+            <textarea rows="4" placeholder="Como podemos ajudar?" required></textarea>
+            <button type="submit" class="btn-primary">Enviar Solicitação</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé com Razão Social, Endereço, Telefone e CNPJ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h4>FRIGELAR</h4>
+          <p style="color: #94A3B8; font-size: 0.94rem; max-width: 360px;">
+            Líder nacional em soluções para refrigeração, climatização, eletrodomésticos e peças técnicas desde 1969.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <a href="#sobre">Sobre a Empresa</a>
+          <a href="#solucoes">Segmentos de Atuação</a>
+          <a href="#dados">Dados Cadastrais</a>
+          <a href="#contato">Fale Conosco</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Atendimento Matriz</h5>
+          <p>Av. Pernambuco, 2285 - São João</p>
+          <p>Porto Alegre / RS - CEP: 90240-005</p>
+          <p>Tel: (51) 3058-8869</p>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          <strong>Razão Social:</strong> FRIGELAR COMERCIO E INDUSTRIA LTDA &nbsp;|&nbsp;
+          <strong>CNPJ:</strong> 92.660.406/0001-19
+        </p>
+        <p>
+          <strong>Endereço:</strong> Avenida Pernambuco, 2285, Bairro São João, Porto Alegre - RS, CEP 90240-005 &nbsp;|&nbsp;
+          <strong>Telefone:</strong> (51) 3058-8869
+        </p>
+        <p style="margin-top: 12px; font-size: 0.82rem; color: #64748B;">
+          © 2026 FRIGELAR COMERCIO E INDUSTRIA LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+"""
+
+with open("site-institucional-frigelar.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Arquivo HTML gerado com sucesso.")
